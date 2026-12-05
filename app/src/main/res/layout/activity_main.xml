@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="BLACKOUT† Keyboard"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="UNLEASHED - NON TOXIC • Ridmik Prabhat &amp; Banglish"
+            android:textColor="#FF0040"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btn_enable_ime"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="#FF0040"
+                android:text="1. Enable IME"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_switch_ime"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="#171720"
+                android:text="2. Select Keyboard"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_check_update"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginBottom="8dp"
+            android:background="#14141E"
+            android:text="🔄 Check Online Update (GitHub)"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_update_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="Current Version: 1.0.0 • Tap to check updates"
+            android:textColor="#9A9AAD"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/et_test_box"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginBottom="14dp"
+            android:background="#0D0D14"
+            android:gravity="top|start"
+            android:hint="Test BLACKOUT† Keyboard here..."
+            android:padding="10dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#757586"
+            android:textSize="16sp" />
+
+        <Switch
+            android:id="@+id/sw_vibration"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:checked="true"
+            android:text="Keypress Vibration"
+            android:textColor="#FFFFFF" />
+
+        <Switch
+            android:id="@+id/sw_sound"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:checked="true"
+            android:text="Keypress Sound"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btn_theme_cycle"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="14dp"
+            android:background="#15151E"
+            android:text="Theme: BLACKOUT Crimson (#FF0040)"
+            android:textColor="#FF0040"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="Add Custom Banglish → বাংলা Word"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/et_dict_en"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="#12121A"
+                android:hint="banglish"
+                android:padding="8dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#757586" />
+
+            <EditText
+                android:id="@+id/et_dict_bn"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="#12121A"
+                android:hint="বাংলা"
+                android:padding="8dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#757586" />
+
+            <Button
+                android:id="@+id/btn_dict_add"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:background="#FF0040"
+                android:text="+ Add"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_dict_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Custom words saved: 0"
+            android:textColor="#9A9AAD"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+</ScrollView>
