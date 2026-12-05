@@ -1,4 +1,4 @@
-name: Build BLACKOUT Keyboard APK
+name: Build & Sign BLACKOUT Keyboard APK
 
 on:
   push:
@@ -29,21 +29,28 @@ jobs:
           yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
           echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> $GITHUB_ENV
-          echo "$SDK_ROOT/platform-tools:$SDK_ROOT/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          echo "$SDK_ROOT/platform-tools:$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/build-tools/34.0.0" >> $GITHUB_PATH
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: Build Release APK
-        run: gradle assembleRelease --no-daemon
+      - name: Build & Sign Release APK
+        run: |
+          gradle assembleRelease --no-daemon
+          UNSIGNED_APK=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          keytool -genkeypair -v -keystore /tmp/blackout-release.keystore \
+            -alias blackout -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass blackout123 -keypass blackout123 \
+            -dname "CN=BLACKOUT, OU=Dev, O=Zynx, L=BD, S=BD, C=BD"
+          zipalign -p -f 4 "$UNSIGNED_APK" /tmp/aligned.apk
+          apksigner sign --ks /tmp/blackout-release.keystore \
+            --ks-key-alias blackout --ks-pass pass:blackout123 --key-pass pass:blackout123 \
+            --out /tmp/BLACKOUT-Keyboard-Signed.apk /tmp/aligned.apk
 
-      - name: Check generated APK files
-        run: ls -la app/build/outputs/apk/release/
-
-      - name: Upload APK Artifact
+      - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BLACKOUT-Keyboard-APK
-          path: app/build/outputs/apk/release/*.apk
+          name: BLACKOUT-Keyboard-Signed-APK
+          path: /tmp/BLACKOUT-Keyboard-Signed.apk
